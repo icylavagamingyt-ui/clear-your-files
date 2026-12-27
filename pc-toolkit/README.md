@@ -15,3 +15,6 @@ Test on a folder of copies first. Use at your own risk.
 
 ## Planned
 Storage visualizer, bulk renamer, startup manager, large file finder.
+
+## Test
+`python -m unittest discover -s tests -t .`

@@ -1,3 +1,5 @@
+import os
+import subprocess
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -19,7 +21,8 @@ class App(tk.Tk):
         tabs.pack(fill="both", expand=True, padx=8, pady=8)
         self.dupes = self.make_tab(tabs, "Duplicates", [
             ("Choose folder and scan", self.scan_dupes),
-            ("Recycle marked files", self.clean_dupes)])
+            ("Recycle marked files", self.clean_dupes),
+            ("Show in File Explorer", self.reveal)])
         self.dupes.bind("<Double-1>", self.toggle)
         self.temps = self.make_tab(tabs, "Temporary files", [
             ("Scan temp files", self.scan_temp),
@@ -95,6 +98,14 @@ class App(tk.Tk):
             new = "Remove" if self.dupes.set(item, "action") == "Keep" else "Keep"
             self.dupes.set(item, "action", new)
         return "break"
+
+    def reveal(self):
+        item = self.dupes.focus()
+        if not item or not self.dupes.parent(item):
+            self.status.set("Click a file first, then choose Show in File Explorer.")
+            return
+        path = os.path.normpath(self.dupes.item(item, "text"))
+        subprocess.Popen(f'explorer /select,"{path}"')
 
     def clean_dupes(self):
         plan, skipped = [], 0
