@@ -1,6 +1,6 @@
-# PC Toolkit: Cleaner
+# PC Toolkit
 
-A small Windows tool that finds duplicate files and old temporary files.
+A small Windows tool that finds duplicate files, old temporary files, large files and empty folders, and shows storage use by folder and file type. It can also rename files in bulk.
 
 ## Run
 Install Python 3.9 or newer from python.org, then run `python main.py`. No other packages are needed.
@@ -14,7 +14,7 @@ Install Python 3.9 or newer from python.org, then run `python main.py`. No other
 Test on a folder of copies first. Use at your own risk.
 
 ## Planned
-Storage visualizer, bulk renamer, startup manager, large file finder.
+startup manager.
 
 ## Test
 `python -m unittest discover -s tests -t .`

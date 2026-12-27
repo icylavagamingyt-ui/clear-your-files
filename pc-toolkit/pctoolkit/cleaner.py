@@ -65,6 +65,14 @@ def find_duplicates(root):
         groups += [(size, p) for p in by_hash.values() if len(p) > 1]
     return sorted(groups, key=lambda g: g[0] * (len(g[1]) - 1), reverse=True)
 
+def find_large(root, min_mb=100):
+    """Return [(path, size)] of files at least min_mb, largest first."""
+    if is_protected(root):
+        raise ValueError("That is a system or app folder. Choose a personal folder.")
+    limit = min_mb * 1024 * 1024
+    found = [(p, st.st_size) for p, st in walk(os.path.abspath(root)) if st.st_size >= limit]
+    return sorted(found, key=lambda f: f[1], reverse=True)
+
 def temp_folders():
     found = [os.environ.get("TEMP", "")]
     if os.environ.get("SystemRoot"):
